@@ -1,0 +1,20 @@
+[tools]
+node = "26.15.1"
+"npm:pnpm" = "12.31.0"
+
+[tasks.install]
+run = "pnpm install"
+
+[tasks.sandbox]
+run = "docker compose build sandbox"
+
+[tasks.start]
+depends = ["sandbox"]
+run = "pnpm start"
+
+[tasks.check]
+run = "pnpm check"
+
+[tasks.test]
+depends = ["sandbox"]
+run = "pnpm test"
