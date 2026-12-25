@@ -1,0 +1,18 @@
+services:
+  sandbox:
+    build: ./sandbox
+    image: coderun-sandbox
+    profiles: [build]
+
+  bot:
+    build: .
+    image: coderun-bot
+    env_file:
+      - path: .env
+        required: false
+    init: true
+    restart: unless-stopped
+    group_add:
+      - "${DOCKER_SOCKET_GID:-0}"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
